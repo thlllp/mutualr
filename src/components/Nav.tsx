@@ -18,6 +18,12 @@ export async function Nav() {
                 Board
               </Link>
               <Link
+                href="/neighbors"
+                className="text-stone-600 hover:text-stone-900"
+              >
+                Neighbors
+              </Link>
+              <Link
                 href="/board/new"
                 className="text-stone-600 hover:text-stone-900"
               >
