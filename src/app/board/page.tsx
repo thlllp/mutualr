@@ -13,9 +13,10 @@ export default async function BoardPage({
   const session = await auth();
   if (!session?.user) redirect("/login");
 
-  const me = await prisma.user.findUniqueOrThrow({
+  const me = await prisma.user.findUnique({
     where: { id: session.user.id },
   });
+  if (!me) redirect("/login");
 
   const { type } = await searchParams;
   const typeFilter = type === "OFFER" || type === "REQUEST" ? type : undefined;

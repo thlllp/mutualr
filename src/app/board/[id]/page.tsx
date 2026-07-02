@@ -25,10 +25,11 @@ export default async function PostDetailPage({
         comments: { include: { author: true }, orderBy: { createdAt: "asc" } },
       },
     }),
-    prisma.user.findUniqueOrThrow({ where: { id: session.user.id } }),
+    prisma.user.findUnique({ where: { id: session.user.id } }),
   ]);
 
   if (!post) notFound();
+  if (!me) redirect("/login");
 
   const distance = distanceMiles(me.zip, post.author.zip);
   const isAuthor = post.authorId === session.user.id;

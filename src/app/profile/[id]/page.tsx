@@ -22,10 +22,11 @@ export default async function UserProfilePage({
         posts: { orderBy: { createdAt: "desc" }, take: 20 },
       },
     }),
-    prisma.user.findUniqueOrThrow({ where: { id: session.user.id } }),
+    prisma.user.findUnique({ where: { id: session.user.id } }),
   ]);
 
   if (!user) notFound();
+  if (!me) redirect("/login");
 
   const isMe = user.id === session.user.id;
   const isNearby =
