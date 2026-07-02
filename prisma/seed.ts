@@ -9,8 +9,19 @@ const adapter = new PrismaBetterSqlite3({
 const prisma = new PrismaClient({ adapter });
 
 const SEED_PASSWORD = "password123";
+const SEED_EMAILS = [
+  "alice@example.com",
+  "marcus@example.com",
+  "priya@example.com",
+  "sam@example.com",
+  "dana@example.com",
+];
 
 async function main() {
+  // Re-runnable: clear out any previous seed data first (cascades to
+  // their posts/comments) so this script can be run more than once.
+  await prisma.user.deleteMany({ where: { email: { in: SEED_EMAILS } } });
+
   const passwordHash = await bcrypt.hash(SEED_PASSWORD, 10);
 
   const [alice, marcus, priya, sam, dana] = await Promise.all([
