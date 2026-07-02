@@ -37,9 +37,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     authorized({ auth }) {
       return !!auth?.user;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         token.id = user.id;
+        token.name = user.name;
+      }
+      if (trigger === "update") {
+        const fresh = await prisma.user.findUnique({
+          where: { id: token.id as string },
+        });
+        if (fresh) token.name = fresh.name;
       }
       return token;
     },

@@ -76,11 +76,11 @@ export default async function BoardPage({
         )}
 
         {withDistance.map(({ post, distance }) => (
-          <li key={post.id}>
-            <Link
-              href={`/board/${post.id}`}
-              className="block rounded-lg border border-stone-200 bg-white p-4 transition hover:border-emerald-300"
-            >
+          <li
+            key={post.id}
+            className="rounded-lg border border-stone-200 bg-white p-4 transition hover:border-emerald-300"
+          >
+            <Link href={`/board/${post.id}`} className="block">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -97,12 +97,22 @@ export default async function BoardPage({
                   </p>
                 </div>
               </div>
-              <div className="mt-3 flex items-center gap-3 text-xs text-stone-400">
-                <span>{post.author.name}</span>
+            </Link>
+            <div className="mt-3 flex items-center gap-3 text-xs text-stone-400">
+              <Link
+                href={`/profile/${post.author.id}`}
+                className="hover:text-emerald-700 hover:underline"
+              >
+                {post.author.name}
+              </Link>
+              <Link
+                href={`/board/${post.id}`}
+                className="flex items-center gap-3 hover:text-stone-600"
+              >
                 {distance !== null && <span>{distance.toFixed(1)} mi away</span>}
                 <span>{post.comments.length} comments</span>
-              </div>
-            </Link>
+              </Link>
+            </div>
           </li>
         ))}
       </ul>

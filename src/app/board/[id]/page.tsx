@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -45,7 +46,12 @@ export default async function PostDetailPage({
         </h1>
 
         <div className="mt-1 flex items-center gap-3 text-sm text-stone-500">
-          <span>{post.author.name}</span>
+          <Link
+            href={`/profile/${post.author.id}`}
+            className="hover:text-emerald-700 hover:underline"
+          >
+            {post.author.name}
+          </Link>
           {distance !== null && <span>{distance.toFixed(1)} mi away</span>}
           <span>{post.createdAt.toLocaleDateString()}</span>
         </div>
@@ -73,9 +79,12 @@ export default async function PostDetailPage({
               className="rounded-lg border border-stone-200 bg-white p-3"
             >
               <div className="flex items-center gap-2 text-xs text-stone-400">
-                <span className="font-medium text-stone-600">
+                <Link
+                  href={`/profile/${comment.author.id}`}
+                  className="font-medium text-stone-600 hover:text-emerald-700 hover:underline"
+                >
                   {comment.author.name}
-                </span>
+                </Link>
                 <span>{comment.createdAt.toLocaleString()}</span>
               </div>
               <p className="mt-1 whitespace-pre-wrap text-sm text-stone-700">

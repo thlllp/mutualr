@@ -23,7 +23,9 @@ export async function Nav() {
               >
                 New post
               </Link>
-              <span className="text-stone-400">{session.user.name}</span>
+              <Link href="/profile" className="text-stone-400 hover:text-stone-900">
+                {session.user.name}
+              </Link>
               <form
                 action={async () => {
                   "use server";
